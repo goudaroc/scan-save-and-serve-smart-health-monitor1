@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Health Monitor — Scan, Save & Serve</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---------- GLOBAL ---------- */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif; }
+  body { background:#0a0a0a; color:#eee; }
+  a { text-decoration:none; color:#0f0; transition:0.3s; }
+  a:hover { color:#0ff; }
+
+  /* ---------- TOP MENU ---------- */
+  nav { background:#000; display:flex; justify-content:center; padding:15px 0; position:sticky; top:0; z-index:100; }
+  nav a { margin:0 15px; font-weight:500; font-size:16px; color:#0f0; position:relative; }
+  nav a::after { content:''; display:block; height:2px; width:0; background:#0f0; transition:0.3s; position:absolute; bottom:-4px; left:0; }
+  nav a:hover::after { width:100%; }
+
+  /* ---------- CONTAINER ---------- */
+  section { max-width:1100px; margin:20px auto; display:flex; gap:20px; }
+  .main { flex:3; }
+  .sidebar { flex:1; background:#111; padding:15px; border-radius:10px; box-shadow:0 0 10px #0f0 inset; height:min-content; }
+
+  /* ---------- CARDS ---------- */
+  .card { background:#111; border-radius:12px; padding:20px; margin-bottom:20px; box-shadow:0 0 15px #0f0 inset; transition:0.3s; }
+  .card:hover { transform:scale(1.02); box-shadow:0 0 20px #0ff; }
+
+  /* ---------- HEADINGS ---------- */
+  h1 { color:#0f0; font-family:'Orbitron', sans-serif; margin-bottom:5px; }
+  h3 { color:#0ff; font-family:'Orbitron', sans-serif; margin-bottom:10px; }
+
+  /* ---------- METRICS ---------- */
+  .metrics span { display:block; font-size:18px; margin:5px 0; transition:0.3s; }
+  .metrics span.animate { animation:fadeIn 0.8s ease-in-out; }
+
+  @keyframes fadeIn { 0%{opacity:0; transform:translateY(-5px);} 100%{opacity:1; transform:translateY(0);} }
+
+  /* ---------- BUTTONS ---------- */
+  button { background:#0f0; color:#000; border:none; padding:10px 15px; border-radius:6px; font-weight:500; cursor:pointer; transition:0.3s; margin-top:10px; }
+  button:hover { background:#0c0; transform:scale(1.05); }
+
+  /* ---------- SHOP ---------- */
+  .shop-item { display:flex; align-items:center; justify-content:space-between; margin:10px 0; transition:0.3s; }
+  .shop-item img { width:80px; height:80px; border-radius:10px; object-fit:cover; }
+  .shop-item:hover { background:#222; transform:scale(1.02); box-shadow:0 0 15px #0f0; }
+
+  /* ---------- ADVICE / FEEDBACK ---------- */
+  input[type=text], textarea { width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #0f0; background:#111; color:#0f0; }
+  .stars span { cursor:pointer; font-size:22px; color:#0f0; }
+
+  /* ---------- FOOTER ---------- */
+  footer { text-align:center; padding:15px; margin-top:20px; border-top:1px solid #0f0; }
+  footer a { margin:0 10px; }
+  .thank-you-bar { background:#0f0; color:#000; padding:10px; text-align:center; margin-top:10px; border-radius:5px; display:none; animation:slideIn 1s forwards; }
+  @keyframes slideIn { 0%{opacity:0; transform:translateY(20px);} 100%{opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<!-- ---------- NAVIGATION ---------- -->
+<nav>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#plan">Health Plan</a>
+  <a href="#shop">Shop</a>
+  <a href="#advice">Advice</a>
+  <a href="#feedback">Feedback</a>
+  <a href="#settings">Settings</a>
+  <a href="#creators">Creators</a>
+</nav>
+
+<section>
+  <div class="main">
+
+    <!-- ---------- PAGE TITLE ---------- -->
+    <div class="card" style="text-align:center; background:#111; margin-bottom:20px;">
+      <h1>SMART HEALTH MONITOR</h1>
+      <h3>Scan, Save & Serve</h3>
+    </div>
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <div id="dashboard" class="card metrics">
+      <h2>Health Metrics</h2>
+      <span id="hr">HR: --</span>
+      <span id="spo2">SpO₂: --</span>
+      <span id="temp">Temp: --°C</span>
+      <span id="bp">BP: --/--</span>
+      <span id="blood">Blood %: --</span>
+      <span id="water">Water %: --</span>
+      <span id="sugar">Sugar %: --</span>
+      <span id="organStatus">Organs: GOOD</span>
+      <span id="organFailure">Failure: NONE</span>
+    </div>
+
+    <!-- ---------- HEALTH PLAN ---------- -->
+    <div id="plan" class="card">
+      <h2>Health Plan</h2>
+      <p id="planText"></p>
+    </div>
+
+    <!-- ---------- SHOP ---------- -->
+    <div id="shop" class="card">
+      <h2>Shop</h2>
+      <div class="shop-item">
+        <img src="https://via.placeholder.com/80" alt="Pulse Oximeter">
+        <span>Pulse Oximeter - $35</span>
+        <button onclick="thankYou('Purchased Pulse Oximeter')">Buy</button>
+      </div>
+      <div class="shop-item">
+        <img src="https://via.placeholder.com/80" alt="Smart Scale">
+        <span>Smart Scale - $50</span>
+        <button onclick="thankYou('Purchased Smart Scale')">Buy</button>
+      </div>
+      <div class="shop-item">
+        <img src="https://via.placeholder.com/80" alt="BP Monitor">
+        <span>BP Monitor - $60</span>
+        <button onclick="thankYou('Purchased BP Monitor')">Buy</button>
+      </div>
+    </div>
+
+    <!-- ---------- ADVICE ---------- -->
+    <div id="advice" class="card">
+      <h2>Ask for Advice</h2>
+      <input type="text" id="adviceInput" placeholder="Type your question...">
+      <button onclick="giveAdvice()">Get Advice</button>
+      <p id="adviceOutput"></p>
+    </div>
+
+    <!-- ---------- FEEDBACK ---------- -->
+    <div id="feedback" class="card">
+      <h2>Feedback & Reviews</h2>
+      <div class="stars">
+        <span onclick="rate(1)">★</span>
+        <span onclick="rate(2)">★</span>
+        <span onclick="rate(3)">★</span>
+        <span onclick="rate(4)">★</span>
+        <span onclick="rate(5)">★</span>
+      </div>
+      <textarea id="reviewText" placeholder="Write your review..."></textarea>
+      <button onclick="submitReview()">Submit Review</button>
+      <div id="reviewsOutput"></div>
+    </div>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <div id="settings" class="card">
+      <h2>Settings</h2>
+      <p>User Privacy: <input type="checkbox" checked> Enable privacy mode</p>
+      <p>Account notifications: <input type="checkbox" checked> Enable notifications</p>
+      <p>Other settings coming soon...</p>
+    </div>
+
+    <!-- ---------- CREATORS ---------- -->
+    <div id="creators" class="card">
+      <h2>Creators</h2>
+      <p>This website and device were created by:</p>
+      <ul>
+        <li><a href="#" onclick="thankYou('Roqaya Ashraf')">Roqaya Ashraf</a></li>
+        <li><a href="#" onclick="thankYou('Yassin Gouda')">Yassin Gouda</a></li>
+        <li><a href="#" onclick="thankYou('Omar Hany')">Omar Hany</a></li>
+        <li><a href="#" onclick="thankYou('Omar Eid')">Omar Eid</a></li>
+        <li><a href="#" onclick="thankYou('Omar Ahmed')">Omar Ahmed</a></li>
+        <li><a href="#" onclick="thankYou('Rose Atef')">Rose Atef</a></li>
+      </ul>
+      <div class="thank-you-bar" id="thankYouBar">
+        Thank you Dr. Mariam, Ms. Yasmin Hamouda, and all respected parents for visiting our website and checking our experiment.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ---------- SIDEBARS ---------- -->
+  <div class="sidebar">
+    <h2>Health Tips</h2>
+    <ul>
+      <li>Drink 2L water daily</li>
+      <li>Exercise 30 mins/day</li>
+      <li>Check BP weekly</li>
+      <li>Eat balanced diet</li>
+      <li>Sleep at least 7 hours</li>
+    </ul>
+  </div>
+
+</section>
+
+<footer>
+  <a href="#">Privacy</a> | 
+  <a href="#">Terms</a> | 
+  <a href="#">Contact</a> | 
+  <a href="#">Help</a>
+</footer>
+
+<script>
+  // ---------- METRICS ----------
+  function randomInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+  function generateMetrics(){
+    const metrics=["hr","spo2","temp","bp","blood","water","sugar","organStatus","organFailure"];
+    document.getElementById("hr").innerText="HR: "+randomInt(65,95);
+    document.getElementById("spo2").innerText="SpO₂: "+randomInt(95,100);
+    document.getElementById("temp").innerText="Temp: "+(36+Math.random()*2).toFixed(1)+"°C";
+    document.getElementById("bp").innerText="BP: "+randomInt(110,130)+"/"+randomInt(70,85);
+    document.getElementById("blood").innerText="Blood %: "+randomInt(70,85);
+    document.getElementById("water").innerText="Water %: "+randomInt(50,70);
+    document.getElementById("sugar").innerText="Sugar %: "+randomInt(80,120);
+    document.getElementById("organStatus").innerText="Organs: GOOD";
+    document.getElementById("organFailure").innerText="Failure: NONE";
+    metrics.forEach(m=>document.getElementById(m).classList.add("animate"));
+    setTimeout(()=>metrics.forEach(m=>document.getElementById(m).classList.remove("animate")),800);
+  }
+
+  function generatePlan(){
+    const plans=["Drink 2L of water daily.","Exercise 30 mins/day.","Monitor sugar intake.","Check blood pressure weekly.","Sleep at least 7 hours."];
+    document.getElementById("planText").innerText=plans[randomInt(0,plans.length-1)];
+  }
+
+  function giveAdvice(){
+    const adviceQ=document.getElementById("adviceInput").value;
+    const replies=["Stay hydrated!","Exercise regularly.","Balanced diet is key.","Take breaks and relax.","Monitor your health weekly."];
+    document.getElementById("adviceOutput").innerText="You asked: "+adviceQ+"\nAdvice: "+replies[randomInt(0,replies.length-1)];
+    document.getElementById("adviceInput").value="";
+  }
+
+  let currentRating=0;
+  let reviews=[];
+  function rate(stars){ currentRating=stars; alert("Rated "+stars+"★!"); }
+  function submitReview(){
+    const text=document.getElementById("reviewText").value;
+    if(text){ reviews.push({rating:currentRating,text:text}); document.getElementById("reviewText").value=""; displayReviews(); }
+  }
+  function displayReviews(){
+    const container=document.getElementById("reviewsOutput");
+    container.innerHTML="";
+    reviews.forEach(r=>{ container.innerHTML+="Rating: "+r.rating+"★<br>"+r.text+"<hr>"; });
+  }
+
+  function thankYou(msg){
+    const bar=document.getElementById("thankYouBar");
+    bar.innerText="Thank you "+msg+" for participating!";
+    bar.style.display="block";
+    setTimeout(()=>{bar.style.display="none";},5000);
+  }
+
+  // ---------- ON PAGE LOAD ----------
+  window.onload=function(){
+    generateMetrics();
+    generatePlan();
+  }
+</script>
+
+</body>
+</html>
